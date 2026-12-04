@@ -12,8 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('orders', function (Blueprint $table) {
-            $table->timestamp('stock_restored_at')->nullable()->after('cancelled_at')
-                ?? $table->timestamp('stock_restored_at')->nullable();
+            $table->timestamp('stock_restored_at')->nullable();
         });
     }
 
