@@ -20,12 +20,21 @@ use App\Http\Controllers\Client\OrderController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Client\PaymentController;
 use App\Http\Controllers\Webhooks\MoyasarWebhookController;
+use App\Http\Requests\ChatRequest;
 
 Route::prefix('v1')->group(function () {
     Route::post('register', [RegisterController::class, 'register']);
     Route::post('login', [LoginController::class, 'login']);
 
     Route::post('webhooks/moyasar', MoyasarWebhookController::class);
+
+    Route::post('chat', function (ChatRequest $request) {
+        $request->validated();
+
+        return response()->json([
+            'reply' => 'Chat endpoint is ready.',
+        ]);
+    })->middleware('throttle:10,1');
 
     Route::middleware('auth:sanctum')->group(function () {
         Route::get('user', [UserController::class, 'show']);
