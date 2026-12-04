@@ -42,4 +42,7 @@ return [
         'timeout'       => (int) env('MOYASAR_TIMEOUT', 10),
     ],
 
+    'gemini' => [
+        'api_key' => env('GEMINI_API_KEY'),
+    ],
 ];
